@@ -27,7 +27,10 @@ export function AdminSidebar() {
   const { signOut } = useAuth();
 
   return (
-    <aside className="hidden md:flex w-60 shrink-0 flex-col border-r bg-muted/30 p-4">
+    <aside className="hidden md:flex w-60  shrink-0 flex-col border-r p-4">
+     <div className="fixed md:flex min-h-[80vh]   shrink-0 flex-col">
+
+     
       <div className="mb-6">
         <h2 className="text-lg font-bold">Admin Panel</h2>
         <p className="text-xs text-muted-foreground">Manage your store</p>
@@ -56,6 +59,7 @@ export function AdminSidebar() {
         <Button variant="outline" className="w-full" onClick={() => signOut()}>
           <LogOut className="mr-2 h-4 w-4" /> Sign out
         </Button>
+      </div>
       </div>
     </aside>
   );

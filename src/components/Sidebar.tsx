@@ -117,10 +117,10 @@ export default function Sidebar() {
   ];
 
   return (
-    <ShadcnSidebar collapsible="icon" className="z-[70] border-r">
+    <ShadcnSidebar collapsible="icon" className="z-[70] fixed  border-r">
       {/* Header with logo */}
       <SidebarHeader>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center bg-amber-500 justify-between">
           <Motion
             variants={contentVariants}
             initial={isCollapsed ? "closed" : "open"}
