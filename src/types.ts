@@ -14,6 +14,7 @@ export interface ProductType {
   stock: number;
   sku?: string;
   category_id?: number;
+  category?: { id: number; name: string };
   created_at?: string;
   updated_at?: string;
 }
