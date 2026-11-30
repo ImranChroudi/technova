@@ -16,8 +16,8 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.4.1",
+    "@google/genai": "^3.6.1",
     "@huggingface/transformers": "^3.8.1",
-    "@xenova/transformers": "^2.17.2",
     "@polar-sh/sdk": "^0.47.0",
     "@supabase/ssr": "^0.10.0",
     "@supabase/supabase-js": "^2.102.1",
@@ -26,6 +26,7 @@
     "@tanstack/react-query-devtools": "^5.96.2",
     "@tanstack/react-table": "^8.21.3",
     "@tanstack/zod-form-adapter": "^0.42.1",
+    "@xenova/transformers": "^2.17.2",
     "chart.js": "^4.5.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

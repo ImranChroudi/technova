@@ -29,6 +29,7 @@ import { Loader2, Sparkles, ImageIcon, UploadCloud, X } from "lucide-react";
 
 interface FormData {
   title: string;
+  short_description: string;
   description: string;
   price: string;
   image: string;
@@ -36,12 +37,17 @@ interface FormData {
   stock: string;
   sku: string;
   category_id: string;
+  brand: string;
+  specificationsText: string;
+  seo_title: string;
+  seo_description: string;
 }
 
 const MAX_IMAGES = 5;
 
 const EMPTY_FORM: FormData = {
   title: "",
+  short_description: "",
   description: "",
   price: "",
   image: "",
@@ -49,6 +55,10 @@ const EMPTY_FORM: FormData = {
   stock: "",
   sku: "",
   category_id: "no-category",
+  brand: "",
+  specificationsText: "",
+  seo_title: "",
+  seo_description: "",
 };
 
 function Field({
@@ -104,6 +114,7 @@ export function ProductFormModal({
   const [enhancing, setEnhancing] = useState(false);
   const [generatingImage, setGeneratingImage] = useState(false);
   const [removingBg, setRemovingBg] = useState(false);
+  const [generatingProduct, setGeneratingProduct] = useState(false);
   const [progress, setProgress] = useState(0);
   const [progressLabel, setProgressLabel] = useState("");
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -132,6 +143,7 @@ export function ProductFormModal({
     if (product) {
       setFormData({
         title: product.title || "",
+        short_description: product.short_description || "",
         description: product.description || "",
         price: product.price?.toString() || "",
         image: product.image || "",
@@ -139,6 +151,12 @@ export function ProductFormModal({
         stock: product.stock?.toString() || "",
         sku: product.sku || "",
         category_id: product.category_id?.toString() || "no-category",
+        brand: product.brand || "",
+        specificationsText: (product.specifications || [])
+          .map((s: { name: string; value: string }) => `${s.name}: ${s.value}`)
+          .join("\n"),
+        seo_title: product.seo_title || "",
+        seo_description: product.seo_description || "",
       });
       setImages(product.images || (product.image ? [product.image] : []));
     } else {
@@ -293,6 +311,92 @@ export function ProductFormModal({
     }
   };
 
+  const handleGenerateProduct = async () => {
+    // Determine image source
+    let fileToSend: File | null = null;
+    if (pendingFiles.length > 0) fileToSend = pendingFiles[0];
+    else if (imageFile) fileToSend = imageFile;
+
+    const hasUrl = !!formData.image.trim() && !fileToSend;
+
+    if (!fileToSend && !hasUrl) {
+      toast.error("Upload or select a product image first");
+      return;
+    }
+
+    const price = parseFloat(formData.price);
+    if (!formData.price.trim() || isNaN(price) || price <= 0) {
+      toast.error("Enter a valid price before generating");
+      return;
+    }
+
+    setGeneratingProduct(true);
+    const interval = simulateProgress("Generating product with AI…");
+
+    try {
+      const fd = new FormData();
+      if (fileToSend) fd.append("file", fileToSend);
+      else fd.append("image_url", formData.image.trim());
+      if (formData.title.trim()) fd.append("name", formData.title.trim());
+      fd.append("price", formData.price.trim());
+
+      const res = await fetch("/api/ai/generate-product", {
+        method: "POST",
+        body: fd,
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        toast.error(data?.error || "Failed to generate product");
+        return;
+      }
+
+      setFormData((prev) => {
+        const next = { ...prev };
+        if (data.name && !prev.title.trim()) next.title = data.name;
+        
+        else if (data.name && prev.title.trim()) {
+          // preserve admin-provided name
+          next.title = prev.title;
+        }
+        if (data.short_description) next.short_description = data.short_description;
+        if (data.detailed_description) next.description = data.detailed_description;
+        if (data.brand) next.brand = data.brand;
+        if (data.seo_title) next.seo_title = data.seo_title;
+        if (data.seo_description) next.seo_description = data.seo_description;
+        if (Array.isArray(data.specifications) && data.specifications.length) {
+          next.specificationsText = data.specifications
+            .map((s: { name: string; value: string }) => `${s.name}: ${s.value}`)
+            .join("\n");
+        }
+        // match category
+        if (data.category && categories) {
+          const match = categories.find(
+            (c: any) => c.name?.toLowerCase() === String(data.category).toLowerCase(),
+          );
+          if (match) next.category_id = match.id.toString();
+        }
+        return next;
+      });
+
+      if (data.unclear_image) {
+        toast.warning(data.notes || "Image is unclear; please review generated details.");
+      } else {
+        toast.success("AI product details generated — review and edit before saving");
+      }
+    } catch (e) {
+      console.error(e);
+      toast.error("Failed to generate product");
+    } finally {
+      clearInterval(interval);
+      setTimeout(() => {
+        setProgress(0);
+        setProgressLabel("");
+      }, 600);
+      setGeneratingProduct(false);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateForm()) return;
@@ -313,8 +417,20 @@ export function ProductFormModal({
       if (mainImageUrl && !finalImages.includes(mainImageUrl)) finalImages.unshift(mainImageUrl);
       const mainImage = mainImageUrl || finalImages[0] || undefined;
 
+      const specifications = formData.specificationsText
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .map((line) => {
+          const idx = line.indexOf(":");
+          if (idx === -1) return { name: line, value: "" };
+          return { name: line.slice(0, idx).trim(), value: line.slice(idx + 1).trim() };
+        })
+        .filter((s) => s.name);
+
       const submitData: CreateProductData = {
         title: formData.title.trim(),
+        short_description: formData.short_description.trim() || undefined,
         description: formData.description.trim(),
         price: parseFloat(formData.price),
         image: mainImage,
@@ -325,6 +441,10 @@ export function ProductFormModal({
           formData.category_id && formData.category_id !== "no-category"
             ? parseInt(formData.category_id)
             : undefined,
+        brand: formData.brand.trim() || undefined,
+        specifications: specifications.length ? specifications : undefined,
+        seo_title: formData.seo_title.trim() || undefined,
+        seo_description: formData.seo_description.trim() || undefined,
       };
       await onSubmit(submitData);
     } catch (error) {
@@ -335,7 +455,7 @@ export function ProductFormModal({
   };
 //sk-eden-live-6liBvEpFi0TbZy8FeSaAKDrBLhZEeCntHslFmKyRvcQbb1399f8
   const totalImages = images.length + pendingFiles.length;
-  const busy = loading || enhancing;
+  const busy = loading || enhancing || generatingProduct;
 
   const inputError = (key: string) =>
     errors[key] ? "border-destructive focus-visible:ring-destructive/30" : "";
@@ -348,6 +468,13 @@ export function ProductFormModal({
             <Loader2 className="text-primary h-7 w-7 animate-spin" />
             <p className="text-sm font-medium">Enhancing with AI…</p>
             <p className="text-muted-foreground text-xs">Checking title, description and price</p>
+          </div>
+        )}
+        {generatingProduct && (
+          <div className="bg-background/80 absolute inset-0 z-50 flex flex-col items-center justify-center gap-2 backdrop-blur-sm">
+            <Loader2 className="text-primary h-7 w-7 animate-spin" />
+            <p className="text-sm font-medium">Generating product with AI…</p>
+            <p className="text-muted-foreground text-xs">Analyzing image and writing details</p>
           </div>
         )}
 
@@ -518,8 +645,28 @@ export function ProductFormModal({
                   </>
                 )}
               </Button>
+              <Button
+                type="button"
+                variant="default"
+                size="sm"
+                className="w-full mt-2 gap-2"
+                onClick={handleGenerateProduct}
+                disabled={generatingProduct || busy || !formData.price.trim()}
+              >
+                {generatingProduct ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Generating with AI…
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="h-4 w-4" />
+                    Generate with AI
+                  </>
+                )}
+              </Button>
 
-              {(generatingImage || removingBg) && progress > 0 && (
+              {(generatingImage || removingBg || generatingProduct) && progress > 0 && (
                 <div className="space-y-1">
                   <div className="flex items-center justify-between text-xs text-muted-foreground">
                     <span>{progressLabel}</span>
@@ -652,6 +799,56 @@ export function ProductFormModal({
                 className={`border-input bg-background placeholder:text-muted-foreground focus-visible:ring-ring/50 w-full resize-y rounded-md border px-3 py-2 text-sm shadow-xs outline-none focus-visible:ring-[3px] ${
                   errors.description ? "border-destructive focus-visible:ring-destructive/30" : ""
                 }`}
+              />
+            </Field>
+
+            <Field id="short_description" label="Short description" hint="1-2 sentence summary">
+              <Input
+                id="short_description"
+                value={formData.short_description}
+                onChange={(e) => handleInputChange("short_description", e.target.value)}
+                placeholder="e.g. Lightweight running shoe with breathable mesh"
+              />
+            </Field>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <Field id="brand" label="Brand" hint="Only if identifiable">
+                <Input
+                  id="brand"
+                  value={formData.brand}
+                  onChange={(e) => handleInputChange("brand", e.target.value)}
+                  placeholder="e.g. Nike"
+                />
+              </Field>
+              <Field id="seo_title" label="SEO title" hint="Under 60 chars">
+                <Input
+                  id="seo_title"
+                  value={formData.seo_title}
+                  onChange={(e) => handleInputChange("seo_title", e.target.value)}
+                  placeholder="SEO-optimized title"
+                />
+              </Field>
+            </div>
+
+            <Field id="specificationsText" label="Specifications" hint="One per line: Name: Value">
+              <textarea
+                id="specificationsText"
+                value={formData.specificationsText}
+                onChange={(e) => handleInputChange("specificationsText", e.target.value)}
+                placeholder={"Color: Black\nMaterial: Cotton"}
+                rows={3}
+                className="border-input bg-background placeholder:text-muted-foreground focus-visible:ring-ring/50 w-full resize-y rounded-md border px-3 py-2 text-sm shadow-xs outline-none focus-visible:ring-[3px]"
+              />
+            </Field>
+
+            <Field id="seo_description" label="SEO description" hint="Under 160 chars">
+              <textarea
+                id="seo_description"
+                value={formData.seo_description}
+                onChange={(e) => handleInputChange("seo_description", e.target.value)}
+                placeholder="Meta description for search engines"
+                rows={2}
+                className="border-input bg-background placeholder:text-muted-foreground focus-visible:ring-ring/50 w-full resize-y rounded-md border px-3 py-2 text-sm shadow-xs outline-none focus-visible:ring-[3px]"
               />
             </Field>
           </section>

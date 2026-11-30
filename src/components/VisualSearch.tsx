@@ -11,7 +11,6 @@ import {
   onOtherFloatingWidgetOpen,
   setFloatingWidgetOpen,
 } from "@/lib/ui/floating-widgets";
-
 export function VisualSearch() {
   const [open, setOpen] = useState(false);
   const [file, setFile] = useState<File | null>(null);
@@ -32,7 +31,6 @@ export function VisualSearch() {
     announceFloatingWidgetOpen("visual");
     setOpen(true);
   };
-
   const handleFile = (f: File | null) => {
     if (!f) return;
     if (!f.type.startsWith("image/")) { setError("Please select an image file"); return; }
@@ -136,7 +134,9 @@ export function VisualSearch() {
                 <h3 className="text-sm font-semibold mb-2">Similar products</h3>
                 <div className="grid grid-cols-2 gap-2">
                   {results.map((p) => (
-                    <Link key={p.product_id} href={`/products/${p.product_id}`} className="group rounded-xl border bg-card p-2 hover:shadow-md transition-shadow">
+                    <Link 
+                      key={p.product_id} 
+                      onClick={()=>setOpen(false)}  href={`/products/${p.product_id}`} className="group rounded-xl border bg-card p-2 hover:shadow-md transition-shadow">
                       <div className="relative aspect-square overflow-hidden rounded-lg bg-muted">
                         <Image src={p.image || "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300"} alt={p.title} fill sizes="120px" className="object-contain p-2 group-hover:scale-105 transition-transform" />
                       </div>

@@ -6,6 +6,11 @@ export interface ProductType {
   image?: string;
   images?: string[];
   ai_review_summary?: string;
+  short_description?: string;
+  brand?: string;
+  specifications?: { name: string; value: string }[];
+  seo_title?: string;
+  seo_description?: string;
   stock: number;
   sku?: string;
   category_id?: number;

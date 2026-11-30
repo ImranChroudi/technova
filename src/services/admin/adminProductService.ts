@@ -10,6 +10,11 @@ export interface CreateProductData {
   stock: number;
   sku?: string;
   category_id?: number;
+  short_description?: string;
+  brand?: string;
+  specifications?: { name: string; value: string }[];
+  seo_title?: string;
+  seo_description?: string;
 }
 
 export interface UpdateProductData extends Partial<CreateProductData> {
