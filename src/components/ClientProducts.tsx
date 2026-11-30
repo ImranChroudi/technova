@@ -127,7 +127,7 @@ export default function ClientProducts() {
             placeholder="Search products..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full"
+            className="h-11 w-full rounded-full border-border/70 bg-card/80 px-5 shadow-sm backdrop-blur transition-all focus:border-primary/40 focus:shadow-[0_0_0_4px_oklch(0.52_0.235_285/0.1)]"
           />
         </motion.div>
 
@@ -138,7 +138,7 @@ export default function ClientProducts() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="bg-muted/50 flex flex-col items-center justify-between gap-4 rounded-lg p-4 sm:flex-row"
+          className="flex flex-col items-center justify-between gap-4 rounded-2xl border border-border/60 bg-muted/40 p-4 backdrop-blur-sm sm:flex-row"
         >
           <div className="text-muted-foreground flex items-center gap-2 text-sm">
             <span>
@@ -244,7 +244,7 @@ export default function ClientProducts() {
             ) : (
               <motion.div
                 key="products"
-                className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+                className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}

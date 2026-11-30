@@ -23,9 +23,10 @@ export function Newsletter() {
 
   return (
     <section className="brand-gradient relative overflow-hidden text-white">
+      <div className="pointer-events-none absolute inset-0 bg-grid opacity-30" />
       <div className="pointer-events-none absolute -top-24 -left-16 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
-      <div className="pointer-events-none absolute -right-20 -bottom-28 h-80 w-80 rounded-full bg-amber-300/10 blur-3xl" />
-      <div className="container relative mx-auto px-4 py-12 text-center md:py-14">
+      <div className="pointer-events-none absolute -right-20 -bottom-28 h-80 w-80 rounded-full bg-amber-300/15 blur-3xl" />
+      <div className="container relative mx-auto px-4 py-14 text-center md:py-16">
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 backdrop-blur">
           <Mail className="h-6 w-6" />
         </div>

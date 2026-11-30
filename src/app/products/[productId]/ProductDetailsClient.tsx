@@ -62,16 +62,16 @@ export default function ProductDetailsClient({ product }: ProductDetailsClientPr
     <div className="bg-background min-h-screen">
       <div className="container mx-auto px-4 py-8">
         {/* Breadcrumb */}
-        <nav className="mb-6 text-sm text-muted-foreground">
-          <Link href="/" className="hover:text-foreground">Home</Link>
-          <span className="mx-2">/</span>
-          <span className="text-foreground">{product.title}</span>
+        <nav className="mb-6 flex items-center gap-2 text-sm text-muted-foreground">
+          <Link href="/" className="rounded-full px-2.5 py-1 transition-colors hover:bg-muted hover:text-foreground">Home</Link>
+          <span className="opacity-50">/</span>
+          <span className="truncate font-medium text-foreground">{product.title}</span>
         </nav>
 
         <div className="mb-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
           {/* Product Images */}
           <div className="space-y-4">
-            <div className="bg-muted relative aspect-square overflow-hidden rounded-2xl border">
+            <div className="relative aspect-square overflow-hidden rounded-[2rem] border border-border/70 bg-gradient-to-br from-muted via-card to-muted/60 shadow-[0_24px_60px_-30px_oklch(0.3_0.1_285/0.5)]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={selectedImageIndex}
@@ -174,7 +174,7 @@ export default function ProductDetailsClient({ product }: ProductDetailsClientPr
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
               >
-                <span className="text-foreground text-3xl font-bold">
+                <span className="text-gradient text-4xl font-extrabold tracking-tight">
                   ${product.price.toFixed(2)}
                 </span>
                 {product.stock > 0 ? (
@@ -241,7 +241,7 @@ export default function ProductDetailsClient({ product }: ProductDetailsClientPr
             </motion.div>
 
             <motion.div
-              className="grid grid-cols-1 gap-4 border-t pt-6 sm:grid-cols-3"
+              className="grid grid-cols-1 gap-4 rounded-2xl border border-border/60 bg-muted/30 p-4 sm:grid-cols-3"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.25 }}

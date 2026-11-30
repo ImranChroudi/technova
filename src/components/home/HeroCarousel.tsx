@@ -94,7 +94,7 @@ export function HeroCarousel() {
 
   return (
     <div
-      className="group relative h-full min-h-[440px] overflow-hidden rounded-3xl border border-white/10 bg-muted md:min-h-[540px]"
+      className="group relative h-full min-h-[440px] overflow-hidden rounded-[2rem] border border-white/15 bg-muted shadow-[0_30px_80px_-30px_oklch(0.2_0.1_285/0.6)] ring-1 ring-white/10 md:min-h-[540px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={onTouchStart}
@@ -121,9 +121,14 @@ export function HeroCarousel() {
               i === index && !paused ? "scale-110" : "scale-100"
             }`}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/10" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-black/5" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,oklch(0.52_0.235_285/0.25),transparent_55%)]" />
         </div>
       ))}
+
+      {/* Ambient glow */}
+      <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-accent/25 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-primary/30 blur-3xl" />
 
       <div className="absolute inset-0 flex items-center">
         <div className="container mx-auto max-w-xl px-6 text-white md:px-10">
@@ -136,13 +141,15 @@ export function HeroCarousel() {
                   : "pointer-events-none absolute inset-0 opacity-0"
               }`}
             >
-              <span className="glass-panel inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium">
+              <span className="glass-panel inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold shadow-lg">
                 <Sparkles className="h-3.5 w-3.5 text-amber-300" />
                 {slide.badge}
               </span>
-              <h1 className="mt-5 text-3xl leading-[1.1] font-bold tracking-tight md:text-5xl">
+              <h1 className="mt-5 text-3xl leading-[1.08] font-extrabold tracking-[-0.03em] md:text-5xl">
                 {slide.title}{" "}
-                <span className="text-amber-300">{slide.highlight}</span>
+                <span className="bg-gradient-to-r from-amber-200 via-amber-300 to-orange-300 bg-clip-text text-transparent">
+                  {slide.highlight}
+                </span>
               </h1>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-white/80 md:text-base">
                 {slide.description}

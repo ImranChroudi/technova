@@ -14,7 +14,7 @@ export function FeaturedProductCard({ product }: { product: ProductType }) {
   const [liked, setLiked] = useState(false);
 
   return (
-    <div className="panel panel-hover group w-[78%] flex-shrink-0 snap-start p-3 sm:w-[48%] md:w-full">
+    <div className="panel panel-hover panel-sheen group w-[78%] flex-shrink-0 snap-start p-3 hover:border-primary/25 sm:w-[48%] md:w-full">
       <Link href={`/products/${product.product_id}`} className="block">
         <div className="relative aspect-square overflow-hidden rounded-xl bg-muted">
           <Image
@@ -22,7 +22,7 @@ export function FeaturedProductCard({ product }: { product: ProductType }) {
             alt={product.title}
             fill
             sizes="(max-width: 768px) 60vw, 25vw"
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
           />
           <button
             type="button"
@@ -47,7 +47,7 @@ export function FeaturedProductCard({ product }: { product: ProductType }) {
           </h3>
         </Link>
         <div className="flex items-baseline gap-2">
-          <span className="text-base font-bold text-primary">
+          <span className="text-gradient text-base font-extrabold">
             ${Number(product.price).toFixed(2)}
           </span>
           {product.stock === 0 && (

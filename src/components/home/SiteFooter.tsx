@@ -58,16 +58,17 @@ export function SiteFooter() {
   };
 
   return (
-    <footer className="border-t border-border/60 bg-muted/20">
-      <div className="container mx-auto px-4 py-12">
+    <footer className="relative border-t border-border/60 bg-muted/20">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+      <div className="container mx-auto px-4 py-14">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
           {/* Brand */}
           <div className="lg:col-span-2">
             <div className="mb-3 flex items-center gap-2.5">
-              <span className="brand-gradient flex h-9 w-9 items-center justify-center rounded-xl text-white">
+              <span className="brand-gradient flex h-10 w-10 items-center justify-center rounded-2xl text-white shadow-lg ring-1 ring-white/20">
                 <Sparkles className="h-4 w-4" />
               </span>
-              <span className="brand-gradient-text text-lg font-bold tracking-tight">
+              <span className="brand-gradient-text text-lg font-extrabold tracking-tight">
                 ShopClone
               </span>
             </div>

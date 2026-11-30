@@ -67,7 +67,7 @@ export function ProductFilter({ filters, onFilterChange }: ProductFilterProps) {
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
-      className="bg-card flex flex-col gap-4 rounded-lg border p-4 sm:flex-row"
+      className="panel flex flex-col gap-4 p-4 sm:flex-row sm:items-end"
     >
       <div className="flex items-center gap-2 text-sm font-medium">
         <Filter className="h-4 w-4" />

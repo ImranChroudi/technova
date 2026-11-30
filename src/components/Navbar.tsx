@@ -53,14 +53,16 @@ export function Navbar() {
   }
 
   return (
-    <nav className="border-border/70 bg-background/85 supports-[backdrop-filter]:bg-background/70 sticky top-0 z-40 w-full border-b backdrop-blur-xl">
+    <nav className="border-border/70 bg-background/80 supports-[backdrop-filter]:bg-background/65 sticky top-0 z-40 w-full border-b shadow-[0_8px_30px_-24px_oklch(0.3_0.1_285/0.5)] backdrop-blur-xl">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
       <div className="container mx-auto flex h-16 items-center gap-3 px-4">
         {/* Brand */}
         <Link href="/" className="group flex shrink-0 items-center gap-2.5">
-          <span className="brand-gradient btn-glow relative flex h-9 w-9 items-center justify-center rounded-xl text-white shadow-md">
-            <Sparkles className="h-4 w-4 transition-transform group-hover:rotate-12" />
+          <span className="brand-gradient btn-glow relative flex h-10 w-10 items-center justify-center rounded-2xl text-white shadow-lg ring-1 ring-white/20 transition-transform duration-300 group-hover:scale-105">
+            <Sparkles className="h-4 w-4 transition-transform duration-500 group-hover:rotate-12" />
+            <span className="absolute -right-0.5 -bottom-0.5 h-2 w-2 rounded-full bg-accent ring-2 ring-background" />
           </span>
-          <span className="brand-gradient-text text-lg font-bold tracking-tight sm:text-xl">
+          <span className="brand-gradient-text text-lg font-extrabold tracking-tight sm:text-xl">
             ShopClone
           </span>
         </Link>
@@ -73,13 +75,18 @@ export function Navbar() {
               <Link
                 key={c.id}
                 href={`/categories/${c.id}`}
-                className={`rounded-full px-3 py-2 text-sm font-medium transition-colors ${
+                className={`group relative rounded-full px-3.5 py-2 text-sm font-medium transition-all duration-200 ${
                   active
-                    ? "bg-primary/10 text-primary"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    ? "bg-primary/10 text-primary shadow-[inset_0_0_0_1px_oklch(0.52_0.235_285/0.15)]"
+                    : "text-muted-foreground hover:bg-muted/80 hover:text-foreground"
                 }`}
               >
                 {c.name}
+                <span
+                  className={`absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-gradient-to-r from-primary to-accent transition-transform duration-300 ${
+                    active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                />
               </Link>
             );
           })}
@@ -97,7 +104,7 @@ export function Navbar() {
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search products, brands and more…"
               aria-label="Search products"
-              className="bg-muted/50 h-10 rounded-full border-transparent pl-10 pr-4 text-sm transition-all focus:bg-background focus:shadow-md"
+              className="bg-muted/50 h-10 rounded-full border-border/60 pl-10 pr-4 text-sm shadow-inner transition-all duration-300 focus:border-primary/40 focus:bg-background focus:shadow-[0_0_0_4px_oklch(0.52_0.235_285/0.1)]"
             />
           </div>
         </form>

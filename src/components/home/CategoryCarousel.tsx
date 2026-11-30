@@ -54,7 +54,7 @@ export function CategoryCarousel() {
           <Link
             key={c.id}
             href={`/categories/${c.id}`}
-            className="panel panel-hover group w-[165px] flex-shrink-0 snap-start overflow-hidden sm:w-[200px]"
+            className="panel panel-hover panel-sheen group w-[165px] flex-shrink-0 snap-start overflow-hidden hover:border-primary/30 sm:w-[200px]"
             style={{ animationDelay: `${i * 60}ms` }}
           >
             <div className="relative aspect-[5/4] overflow-hidden bg-muted/40">
@@ -66,11 +66,11 @@ export function CategoryCarousel() {
                 alt={c.name}
                 fill
                 sizes="(max-width: 640px) 165px, 200px"
-                className="object-cover transition-transform duration-500 group-hover:scale-110"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-              <span className="absolute right-2 bottom-2 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-primary shadow-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                <ArrowUpRight className="h-3.5 w-3.5" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
+              <span className="absolute right-2 bottom-2 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-primary shadow-lg transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                <ArrowUpRight className="h-4 w-4" />
               </span>
             </div>
             <div className="p-3.5">

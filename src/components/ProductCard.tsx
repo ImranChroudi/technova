@@ -49,8 +49,9 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <Card
       className={cn(
-        "panel panel-hover group relative cursor-pointer overflow-hidden",
-        "border-border/60 bg-card/80 backdrop-blur-sm"
+        "panel panel-hover panel-sheen group relative cursor-pointer overflow-hidden",
+        "border-border/60 bg-card/85 backdrop-blur-sm",
+        "hover:border-primary/25"
       )}
       onClick={openProduct}
       onMouseEnter={() => setHovered(true)}
@@ -64,7 +65,7 @@ export function ProductCard({ product }: ProductCardProps) {
             alt={product.title}
             fill
             sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 22vw"
-            className="object-cover p-3 transition-transform duration-500 group-hover:scale-105"
+            className="object-cover p-3 transition-transform duration-700 ease-out group-hover:scale-110 group-hover:rotate-1"
             loading="lazy"
           />
         ) : (
@@ -73,6 +74,8 @@ export function ProductCard({ product }: ProductCardProps) {
             <span className="text-xs font-medium">No image</span>
           </div>
         )}
+
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/20 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
         {/* Badges */}
         <div className="absolute top-2.5 left-2.5 flex flex-col gap-1.5">
@@ -156,7 +159,7 @@ export function ProductCard({ product }: ProductCardProps) {
             <p className="text-muted-foreground text-[10px] uppercase tracking-wider">
               Price
             </p>
-            <p className="text-lg font-bold tracking-tight">
+            <p className="text-gradient text-lg font-extrabold tracking-tight">
               ${Number(product.price).toFixed(2)}
             </p>
           </div>

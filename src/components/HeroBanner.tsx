@@ -7,9 +7,10 @@ import { ArrowRight, Sparkles } from "lucide-react";
 export function HeroBanner() {
   return (
     <section className="relative overflow-hidden brand-gradient text-white">
+      <div className="absolute inset-0 opacity-30 bg-grid" />
       <div className="absolute inset-0 opacity-20">
         <div className="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-white/20 blur-3xl" />
-        <div className="absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-amber-300/30 blur-3xl" />
+        <div className="absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-amber-300/40 blur-3xl" />
       </div>
       <div className="container mx-auto px-4 py-16 md:py-24 relative z-10">
         <div className="max-w-2xl space-y-6">

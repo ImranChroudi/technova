@@ -9,11 +9,12 @@ const items = [
 
 export function TrustBadges() {
   return (
-    <section className="border-y border-border/60 bg-muted/25">
-      <div className="container mx-auto grid grid-cols-2 gap-x-5 gap-y-6 px-4 py-7 md:grid-cols-4 md:py-8">
+    <section className="relative border-y border-border/60 bg-muted/25">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+      <div className="container mx-auto grid grid-cols-2 gap-x-5 gap-y-6 px-4 py-8 md:grid-cols-4 md:py-9">
         {items.map(({ icon: Icon, title, desc }, i) => (
-          <div key={title} className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/15 bg-primary/10 text-primary">
+          <div key={title} className="group flex items-center gap-3">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/15 to-accent/10 text-primary shadow-sm transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-md">
               <Icon className="h-5 w-5" />
             </div>
             <div className="min-w-0">
