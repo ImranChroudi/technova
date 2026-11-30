@@ -17,6 +17,8 @@ type ProductDetailsClientProps = {
   product: ProductType;
 };
 
+
+
 export default function ProductDetailsClient({ product }: ProductDetailsClientProps) {
   const { addToCart } = useCart();
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -52,6 +54,10 @@ export default function ProductDetailsClient({ product }: ProductDetailsClientPr
   const nextImage = () => setSelectedImageIndex((prev) => (prev + 1) % productImages.length);
   const prevImage = () => setSelectedImageIndex((prev) => (prev - 1 + productImages.length) % productImages.length);
 
+ 
+
+
+  
   return (
     <div className="bg-background min-h-screen">
       <div className="container mx-auto px-4 py-8">
